@@ -1,4 +1,3 @@
-/*global logger*/
 /*
     GoogleGantt
     ========================
@@ -78,17 +77,17 @@ define([
 
         // dojo.declare.constructor is called to construct the widget instance. Implement to initialize non-primitive properties.
         constructor: function () {
-            logger.debug(this.id + ".constructor");
+            console.debug(this.id + ".constructor");
         },
 
         // dijit._WidgetBase.postCreate is called after constructing the widget. Implement to do extra setup work.
         postCreate: function () {
-            logger.debug(this.id + ".postCreate");
+            console.debug(this.id + ".postCreate");
         },
 
         // mxui.widget._WidgetBase.update is called when context is changed or initialized. Implement to re-render and / or fetch data.
         update: function (obj, callback) {
-            logger.debug(this.id + ".update");
+            console.debug(this.id + ".update");
 
             this._contextObj = obj;
             this._resetSubscriptions();
@@ -97,14 +96,14 @@ define([
 
         // mxui.widget._WidgetBase.resize is called when the page's layout is recalculated. Implement to do sizing calculations. Prefer using CSS instead.
         resize: function (box) {
-              logger.debug(this.id + ".resize");
+              console.debug(this.id + ".resize");
               if (this._chart !== null) {
                 this._chart.draw(this._data, this._options);
               }
         },
 
         _createTable: function (returnedList, callback) {
-            logger.debug(this.id + "._createTable");
+            console.debug(this.id + "._createTable");
             this._data = new google.visualization.DataTable();
             var taskID = null;
             var taskName = null;
@@ -203,16 +202,16 @@ define([
         _drawChart: function (callback) {
             this._setOptions();
 
-            logger.debug("Creating Gantt chart");
+            console.debug("Creating Gantt chart");
             this._chart = new google.visualization.Gantt($('.ganttChart')[0]);
-            logger.debug("Drawing chart");
+            console.debug("Drawing chart");
             this._chart.draw(this._data, this._options);
 
           //google.charts.setOnLoadCallback(this._drawGantt(data, options));
         },
 
         _getData: function (callback) {
-            logger.debug(this.id + "._getData");
+            console.debug(this.id + "._getData");
             mx.data.action({
             params : {
                 actionname : this.rowList,
@@ -229,7 +228,7 @@ define([
         },
 
         _setOptions: function () {
-            logger.debug("Setting option");
+            console.debug("Setting option");
 
             this._options = {
                 height: this._height,
@@ -266,23 +265,24 @@ define([
 
         // Rerender the interface.
         _updateRendering: function (callback) {
-            logger.debug(this.id + "._updateRendering");
+            console.debug(this.id + "._updateRendering");
 
             if (this._contextObj !== null) {
             // Display widget dom node.
             domStyle.set(this.domNode, 'display', 'block');
                 if(!window._googleVisualization || window._googleVisualization === false) {
-                    logger.debug(this.id + "Google visualization package is about to be set")
+                    console.debug(this.id + "Google visualization package is about to be set")
                     this._googleVisualization = lang.hitch(this, function () {
                         if (typeof google !== 'undefined') {
-                            logger.debug(this.id + "Google defined, loading packages")
+                            console.debug(this.id + "Google defined, loading packages")
+
                             window._googleVisualization = true;
                             google.charts.load('current',{'packages' : ['gantt']});
                             google.charts.setOnLoadCallback(lang.hitch(this, function() {this._getData(callback);}));
                         } else {
                             var duration =  new Date().getTime() - this._startTime;
                             if (duration > 5000) {
-                                logger.debug(this.id + 'Timeout loading Google API.');
+                                console.debug(this.id + 'Timeout loading Google API.');
                                 return;
                             }
                             setTimeout(this._googleVisualization,250);
@@ -291,12 +291,12 @@ define([
                     this._startTime = new Date().getTime();
                     setTimeout(this._googleVisualization,100);
                 } else {
-                    logger.debug(this.id + "Google already defined, loading packages");
+                    console.debug(this.id + "Google already defined, loading packages");
                     this._getData(callback);
                 }
             } else {
                 // Hide widget dom node.
-                logger.debug(this.id + "context is empty");
+                console.debug(this.id + "context is empty");
                 domStyle.set(this.domNode, 'display', 'none');
             }
 
@@ -305,7 +305,7 @@ define([
 
         // Reset subscriptions.
         _resetSubscriptions: function () {
-            logger.debug(this.id + "._resetSubscriptions");
+            console.debug(this.id + "._resetSubscriptions");
             // Release handles on previous object, if any.
             this.unsubscribeAll();
 

@@ -8,7 +8,8 @@
   "dependencies": {},
   "devDependencies": {
     "del": "^2.2.2",
-    "gulp": "^3.9.1",
+    "gulp": "^4.0.2",
+    "gulp-cli": "^2.3.0",
     "gulp-if": "^2.0.1",
     "gulp-intercept": "^0.1.0",
     "gulp-json-transform": "^0.4.2",
@@ -21,7 +22,7 @@
     "yargs": "^6.0.0"
   },
   "engines": {
-    "node": ">=5"
+    "node": ">=16"
   },
   "generatorVersion": "2.2.3",
   "paths": {
@@ -29,10 +30,10 @@
     "testProjectFileName": "Test.mpr"
   },
   "scripts": {
-    "build": "node ./node_modules/gulp/bin/gulp build",
-    "version": "node ./node_modules/gulp/bin/gulp version",
-    "icon": "node ./node_modules/gulp/bin/gulp icon",
-    "folders": "node ./node_modules/gulp/bin/gulp folders",
-    "modeler": "node ./node_modules/gulp/bin/gulp modeler"
+    "build": "gulp build",
+    "version": "gulp version",
+    "icon": "gulp icon",
+    "folders": "gulp folders",
+    "modeler": "gulp modeler"
   }
 }
